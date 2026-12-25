@@ -1,0 +1,156 @@
+{
+  "name": "Weekly B2B Account Hiring & Tech-Stack Trigger Monitor (Apify)",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "weeks",
+              "weeksInterval": 1,
+              "triggerAtDay": [1],
+              "triggerAtHour": 8,
+              "triggerAtMinute": 0
+            }
+          ]
+        }
+      },
+      "id": "a1b2c3d4-0001-4000-8000-000000000001",
+      "name": "Every Monday 8AM",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [240, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/zane_l~b2b-company-enricher-mcp/run-sync-get-dataset-items",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"csvUrl\": \"https://docs.google.com/spreadsheets/d/YOUR_SHEET_ID/edit#gid=0\",\n  \"includeSubpages\": true,\n  \"maxSubpagesPerDomain\": 3,\n  \"checkEmailInfrastructure\": true,\n  \"fetchLiveJobs\": true,\n  \"monitorChanges\": true,\n  \"monitorStoreName\": \"n8n-weekly-target-accounts\",\n  \"outputOnlyChanges\": true,\n  \"crmExportPreset\": \"instantly_smartlead\"\n}",
+        "options": {
+          "timeout": 180000
+        }
+      },
+      "id": "a1b2c3d4-0002-4000-8000-000000000002",
+      "name": "Run Apify B2B Enricher & Monitor",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [520, 300],
+      "notes": "Set HTTP Header Auth credential: Name='Authorization', Value='Bearer YOUR_APIFY_TOKEN'. Replace YOUR_SHEET_ID with a public Google Sheet URL or pass domains[]."
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "cond-score-50",
+              "leftValue": "={{ $json.leadScore }}",
+              "rightValue": 50,
+              "operator": {
+                "type": "number",
+                "operation": "gte"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "a1b2c3d4-0003-4000-8000-000000000003",
+      "name": "Filter High-Intent Leads (Score >= 50)",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [800, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://hooks.slack.com/services/REPLACE/WITH/YOUR_WEBHOOK",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"text\": \"*Hot B2B Trigger:* {{ $json.companyName || $json.domain }} ({{ $json.leadTier }} · {{ $json.leadScore }}/100)\\n• *Changes:* {{ $json.changeTriggersCsv || 'Initial snapshot / Active buying signal' }}\\n• *Open Roles:* {{ $json.openRolesCount || 0 }} ({{ ($json.departmentsHiring || []).join(', ') || 'N/A' }})\\n• *Sales-Safe Email:* {{ $json.crmTargetEmail || 'None found' }}\\n• *Icebreaker:* {{ $json.crmIcebreaker || 'N/A' }}\\n• *Website:* {{ $json.websiteUrl || ('https://' + $json.domain) }}\"\n}",
+        "options": {}
+      },
+      "id": "a1b2c3d4-0004-4000-8000-000000000004",
+      "name": "Post Alert to Slack / Webhook",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1080, 220]
+    }
+  ],
+  "connections": {
+    "Every Monday 8AM": {
+      "main": [
+        [
+          {
+            "node": "Run Apify B2B Enricher & Monitor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run Apify B2B Enricher & Monitor": {
+      "main": [
+        [
+          {
+            "node": "Filter High-Intent Leads (Score >= 50)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter High-Intent Leads (Score >= 50)": {
+      "main": [
+        [
+          {
+            "node": "Post Alert to Slack / Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": [
+    { "name": "B2B" },
+    { "name": "Lead Generation" },
+    { "name": "Apify" }
+  ]
+}
