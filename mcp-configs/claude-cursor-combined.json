@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "agency-growth-stack": {
+      "type": "http",
+      "url": "https://mcp.apify.com/?tools=zane_l/seo-geo-ai-visibility-auditor-mcp,zane_l/b2b-company-enricher-mcp"
+    }
+  }
+}
