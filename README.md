@@ -1,30 +1,49 @@
-# AI Search (GEO) Auditor & B2B Company Enricher — MCP & n8n Kit
+# AI Search (GEO), B2B Enricher & Shopify Price Radar — MCP & n8n Kit
 
-Free starter templates, MCP client configurations, benchmark data, and automation playbooks for two production **pure-HTTP Apify Store Actors & Standby MCP Servers** built by [Zane L](https://apify.com/zane_l).
+Free starter templates, MCP client configurations, benchmark data, and automation playbooks for three production **pure-HTTP Apify Store Actors & Standby MCP Servers** built by [Zane L](https://apify.com/zane_l).
 
-> **Note:** This repository contains documentation, benchmark summaries, MCP configs, and import-ready n8n workflows — no source code or API keys are included. Both tools run on Apify Cloud with zero headless Chrome, zero paid LLM keys, and **fair pay-per-event billing (`$0` on dead, invalid, or unreachable domains)**.
+> **Companion Free Browser Resources (Zero Sign-Up):**
+> - **[12 Free Browser Tools](https://zane-l.github.io/tools/)** — AI Search (`robots.txt`) checker, `/llms.txt` builder, JSON-LD generator, MCP config builder, Shopify margin & Section 321 tariff calculators, token cost calculator, and local CSV cleaner.
+> - **[Quick Links Hub (`/go/`)](https://zane-l.github.io/go/)** — All free tools, Ko-fi packs, Apify MCPs & creator stack on one page.
+> - **[Northstar Digital Press (`/books/`)](https://zane-l.github.io/books/)** — Two free playable 3×3 pure-logic mystery demos + 9 printable PDF puzzle editions.
+
+> **Note:** This repository contains documentation, benchmark summaries, MCP configs, and import-ready n8n workflows — no source code or API keys are included. All three Actors run on Apify Cloud with zero headless Chrome, zero paid LLM keys, and **fair pay-per-event billing (`$0` on dead, invalid, or unreachable domains)**.
 
 ---
 
 ## Included Actors & Live Endpoints
 
-| Tool | Best For | Apify Store | Standby MCP Endpoint | Pricing (`PAY_PER_EVENT`) |
-| :--- | :--- | :--- | :--- | :--- |
-| **SEO & AI Search (GEO) Auditor** | 4-pillar audit (Technical SEO, 19-bot AI Search/GEO matrix, CWV static, HTTP Security), verified broken links, white-label client reports & copy-paste `robots.txt` / `/llms.txt` / `JSON-LD` fixes | [Open on Apify](https://apify.com/zane_l/seo-geo-ai-visibility-auditor-mcp) | `https://mcp.apify.com/?tools=zane_l/seo-geo-ai-visibility-auditor-mcp` | `$8.00 / 1,000` (`$0.008` → `$0.0056` tiered, `$0` on errors) |
-| **B2B Company Enricher** | Cloudflare-decoded & verified emails, paired executive LinkedIn profiles, live ATS jobs (Greenhouse/Lever/Ashby/Workable), 115+ tech stacks, EU Impressum/VAT, DNS email health & ICP scores | [Open on Apify](https://apify.com/zane_l/b2b-company-enricher-mcp) | `https://mcp.apify.com/?tools=zane_l/b2b-company-enricher-mcp` | `$7.00 / 1,000` (tiered discounts, `$0` on errors) |
+| Tool | Actor ID / Build | Categories | Best For | Apify Store | Standby MCP Endpoint | Pricing (`PAY_PER_EVENT`) |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **SEO & AI Search (GEO) Auditor** | `1EcsxJWVIfkOCQol8` · `2.0.2` | `SEO_TOOLS,AI,MCP_SERVERS` | 4-pillar audit (Technical SEO, 19-bot AI Search/GEO matrix, CWV static, HTTP Security), verified broken links, white-label client reports & copy-paste `robots.txt` / `/llms.txt` / `JSON-LD` fixes | [Open on Apify](https://apify.com/zane_l/seo-geo-ai-visibility-auditor-mcp) | `https://mcp.apify.com/?tools=zane_l/seo-geo-ai-visibility-auditor-mcp` | `$8.00 / 1,000` (`$0.008` → `$0.0056` tiered, `$0` on errors) |
+| **B2B Company Enricher** | `V3lQdMGFfWieCsvcB` · `3.3.5` | `LEAD_GENERATION,AI,MCP_SERVERS` | Cloudflare-decoded & verified emails, paired executive LinkedIn profiles, live ATS jobs (Greenhouse/Lever/Ashby/Workable), 115+ tech stacks, EU Impressum/VAT, DNS email health & ICP scores | [Open on Apify](https://apify.com/zane_l/b2b-company-enricher-mcp) | `https://mcp.apify.com/?tools=zane_l/b2b-company-enricher-mcp` | `$7.00 / 1,000` (`$0.007` → `$0.0049` tiered, `$0` on errors) |
+| **Shopify & DTC Store Price Change Radar** | `96GJojk7BbrkAQvH3` · `1.0.1` | `ECOMMERCE,AI,MCP_SERVERS` | Public `/products.json` catalog monitoring, min/median/max pricing, discount & stockout rates, 30+ app stacks & KV diff alerts (`265–421ms` AWS smoke tests) | [Open on Apify](https://apify.com/zane_l/shopify-dtc-store-price-radar-mcp) | `https://mcp.apify.com/?tools=zane_l/shopify-dtc-store-price-radar-mcp` | `$8.00 / 1,000` (`$0.008` → `$0.0056` tiered, `$0` on errors) |
+
+### Verified Ready-to-Run Example Tasks (`/examples/`)
+
+All six public example landing pages use Apify's canonical `/<actor-slug>/examples/<task-slug>` route (verified HTTP `200`):
+
+- **B2B Company Enricher MCP** (`V3lQdMGFfWieCsvcB`):
+  - [Shopify DTC Brand Lead Enricher](https://apify.com/zane_l/b2b-company-enricher-mcp/examples/shopify-dtc-brand-lead-enricher) (ID `J9FNU8tXGkxCzL2S4`)
+  - [EU Impressum & VAT Director Extractor](https://apify.com/zane_l/b2b-company-enricher-mcp/examples/eu-impressum-vat-director-extractor) (ID `G6j22acjZS9f4qAvj`)
+  - [Greenhouse & Ashby Hiring Radar](https://apify.com/zane_l/b2b-company-enricher-mcp/examples/greenhouse-ashby-hiring-radar) (ID `QxEy0QTjvTeBVoS9P`)
+- **SEO & AI Search (GEO) Auditor MCP** (`1EcsxJWVIfkOCQol8`):
+  - [ChatGPT & Perplexity robots.txt Checker](https://apify.com/zane_l/seo-geo-ai-visibility-auditor-mcp/examples/chatgpt-perplexity-robots-txt-checker) (ID `GQVr3YJPltX0mhJXR`)
+  - [Free `/llms.txt` Draft Generator](https://apify.com/zane_l/seo-geo-ai-visibility-auditor-mcp/examples/free-llms-txt-draft-generator) (ID `ZqMtHbiMsXjXSDLBb`)
+  - [Agency Broken-Link GEO Pitch Finder](https://apify.com/zane_l/seo-geo-ai-visibility-auditor-mcp/examples/agency-broken-link-geo-pitch-finder) (ID `OjebyseN0evy45gE2`)
 
 ---
 
 ## 10-Second MCP Setup (Claude Desktop, Cursor, Windsurf, VS Code, Claude Code)
 
-Load **both companion Actors together** in one MCP connection (`mcp-configs/claude-cursor-combined.json`):
+Load **all three companion Actors together** in one MCP connection (`mcp-configs/claude-cursor-combined.json`):
 
 ```json
 {
   "mcpServers": {
     "agency-growth-stack": {
       "type": "http",
-      "url": "https://mcp.apify.com/?tools=zane_l/seo-geo-ai-visibility-auditor-mcp,zane_l/b2b-company-enricher-mcp"
+      "url": "https://mcp.apify.com/?tools=zane_l/seo-geo-ai-visibility-auditor-mcp,zane_l/b2b-company-enricher-mcp,zane_l/shopify-dtc-store-price-radar-mcp"
     }
   }
 }
@@ -35,10 +54,13 @@ Load **both companion Actors together** in one MCP connection (`mcp-configs/clau
   - Tools: `audit_site_seo_and_geo`, `batch_audit_sites`, `generate_llms_txt`, `generate_client_audit_report`
 - **B2B Company Enricher only:** `https://mcp.apify.com/?tools=zane_l/b2b-company-enricher-mcp`
   - Tools: `enrich_company_domain`, `batch_enrich_companies`
+- **Shopify & DTC Store Price Radar only:** `https://mcp.apify.com/?tools=zane_l/shopify-dtc-store-price-radar-mcp`
+  - Checks public `/products.json` storefronts cleanly (`gymshark.com` `265ms`, `allbirds.com` `391ms`, `colourpop.com` `421ms` on AWS Standby `512MB`, `LIMITED_PERMISSIONS`).
 
 ### Example Prompts to Try Right After Connecting
 - *"Audit `stripe.com` for Technical SEO, AI Search (GEO) crawler access, and broken links — then return a white-label client Markdown report with copy-paste fixes."*
 - *"Enrich `linear.app` and `posthog.com`: find active ATS open roles, tech stack, email infrastructure health, and cold-email-safe contacts."*
+- *"Analyze `allbirds.com` and `gymshark.com` with Shopify Price Radar: report median price, discount rate, stockout ratio, and detected storefront apps."*
 - *"Audit `acme.com` for accidental ChatGPT/Perplexity blocks, and if it has actionable flaws, enrich its decision-makers and draft a personalized first-line email."*
 
 ---
@@ -75,12 +97,26 @@ Stress-tested across **10,000 real domains** spanning global SaaS, DTC e-commerc
 - Flat, bounded memory footprint (`256 MB–512 MB` container ready).
 - Zero schema violations, Cloudflare `[email protected]` XOR decoding, Sales-Safe CRM Guard blocking `security@`/`dpo@`/`legal@` traps, separated `inferredExecutiveEmails`, and DoH fallback with circuit-breaker protection.
 
+### Shopify & DTC Store Price Change Radar Smoke Tests
+AWS Standby `512MB` live checks (`LIMITED_PERMISSIONS`, pure HTTP `/products.json`):
+- `gymshark.com` — `265ms`
+- `allbirds.com` — `391ms`
+- `colourpop.com` — `421ms`
+
+---
+
+## More from Zane AI Lab & Northstar Digital Press
+
+- **[12 Free Browser Utilities](https://zane-l.github.io/tools/)** — Instant single-domain checks & unit-economics calculators (`robots.txt`, `/llms.txt`, JSON-LD, MCP config, Shopify margin, Section 321 tariffs, LLM token costs, CSV cleaner).
+- **[Quick Links Hub (`/go/`)](https://zane-l.github.io/go/)** & **[Full Stack Hub (`/stack/`)](https://zane-l.github.io/stack/)** — Links, n8n/agency packs & creator tools.
+- **[Northstar Digital Press (`/books/`)](https://zane-l.github.io/books/)** — Two free playable 3×3 logic-grid mystery demos and 9 printable PDF editions (adult & kids 8–12).
+
 ---
 
 ## Fair Billing & Compliance
 
-- **Single custom billable event per Actor** (`site-audited` / `domain-enriched`) — charged **only** on successful reachable targets (`status === 'ok'`). Invalid, SSRF-blocked, and unreachable domains cost **`$0`**.
-- **Public data only:** Reads only publicly accessible web pages, `robots.txt`, sitemaps, `/llms.txt`, `/.well-known/security.txt`, public ATS JSON feeds, and public DNS records. Respects site anti-bot protections, never bypasses authentication or paywalls, and enforces strict SSRF blocking on inputs, redirects, CSV fetches, and webhooks.
+- **Single custom billable event per Actor** (`site-audited` / `domain-enriched` / `store-analyzed`) — charged **only** on successful reachable targets (`status === 'ok'`). Invalid, SSRF-blocked, WAF-blocked, and unreachable domains cost **`$0`**.
+- **Public data only:** Reads only publicly accessible web pages, `robots.txt`, sitemaps, `/llms.txt`, `/.well-known/security.txt`, public `/products.json` storefronts, public ATS JSON feeds, and public DNS records. Respects site anti-bot protections, never bypasses authentication or paywalls, and enforces strict SSRF blocking on inputs, redirects, CSV fetches, and webhooks.
 
 ## License
 
